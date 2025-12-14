@@ -3,6 +3,27 @@ package com.pluralsight.fulfillmentcenterone;
 import java.util.Date;
 import java.util.List;
 
+import javax.xml.bind.annotation.XmlRootElement;
+
+/**
+ * Domain model representing a customer order included in an {@link OrderRequest}.
+ *
+ * <h2>JSON shape</h2>
+ *
+ * <pre>
+ * {
+ *   "firstName": "Tester",
+ *   "lastName": "Test",
+ *   "email": "test@test.com",
+ *   "orderNumber": "1234",
+ *   "timeOrderPlaced": "2014-12-23T17:38:03Z",
+ *   "orderItems": [
+ *     { "itemNumber": "SKU-1234", "price": 12.33, "quantity": 5 }
+ *   ]
+ * }
+ * </pre>
+ */
+@XmlRootElement
 public class Order {
 
    private String firstName;
@@ -12,10 +33,27 @@ public class Order {
    private Date timeOrderPlaced;
    private List<OrderItem> orderItems;
 
+   /**
+    * Creates an empty order.
+    *
+    * <p>
+    * Required by JAXB/MOXy for deserialization.
+    * </p>
+    */
    public Order() {
 
    }
 
+   /**
+    * Creates an order with the given values.
+    *
+    * @param firstName customer's first name.
+    * @param lastName customer's last name.
+    * @param email customer email address.
+    * @param orderNumber external order identifier.
+    * @param timeOrderPlaced when the order was placed.
+    * @param orderItems line items included in the order.
+    */
    public Order(String firstName, String lastName, String email, String orderNumber,
          Date timeOrderPlaced, List<OrderItem> orderItems) {
       super();
@@ -28,90 +66,108 @@ public class Order {
    }
 
    /**
-    * @return the firstName
+    * Returns the customer's first name.
+    *
+    * @return first name (may be {@code null}).
     */
    public String getFirstName() {
       return firstName;
    }
 
    /**
-    * @param firstName
-    *           the firstName to set
+    * Sets the customer's first name.
+    *
+    * @param firstName first name.
     */
    public void setFirstName(String firstName) {
       this.firstName = firstName;
    }
 
    /**
-    * @return the lastName
+    * Returns the customer's last name.
+    *
+    * @return last name (may be {@code null}).
     */
    public String getLastName() {
       return lastName;
    }
 
    /**
-    * @param lastName
-    *           the lastName to set
+    * Sets the customer's last name.
+    *
+    * @param lastName last name.
     */
    public void setLastName(String lastName) {
       this.lastName = lastName;
    }
 
    /**
-    * @return the email
+    * Returns the customer's email address.
+    *
+    * @return email (may be {@code null}).
     */
    public String getEmail() {
       return email;
    }
 
    /**
-    * @param email
-    *           the email to set
+    * Sets the customer's email address.
+    *
+    * @param email email address.
     */
    public void setEmail(String email) {
       this.email = email;
    }
 
    /**
-    * @return the orderNumber
+    * Returns the order number (external identifier).
+    *
+    * @return order number (may be {@code null}).
     */
    public String getOrderNumber() {
       return orderNumber;
    }
 
    /**
-    * @param orderNumber
-    *           the orderNumber to set
+    * Sets the order number (external identifier).
+    *
+    * @param orderNumber order number.
     */
    public void setOrderNumber(String orderNumber) {
       this.orderNumber = orderNumber;
    }
 
    /**
-    * @return the timeOrderPlaced
+    * Returns the time the order was placed.
+    *
+    * @return time order was placed (may be {@code null}).
     */
    public Date getTimeOrderPlaced() {
       return timeOrderPlaced;
    }
 
    /**
-    * @param timeOrderPlaced
-    *           the timeOrderPlaced to set
+    * Sets the time the order was placed.
+    *
+    * @param timeOrderPlaced time order was placed.
     */
    public void setTimeOrderPlaced(Date timeOrderPlaced) {
       this.timeOrderPlaced = timeOrderPlaced;
    }
 
    /**
-    * @return the orderItems
+    * Returns the line items included in the order.
+    *
+    * @return order items (may be {@code null}).
     */
    public List<OrderItem> getOrderItems() {
       return orderItems;
    }
 
    /**
-    * @param orderItems
-    *           the orderItems to set
+    * Sets the line items included in the order.
+    *
+    * @param orderItems order items.
     */
    public void setOrderItems(List<OrderItem> orderItems) {
       this.orderItems = orderItems;

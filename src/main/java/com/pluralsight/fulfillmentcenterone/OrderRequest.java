@@ -9,30 +9,72 @@ import javax.xml.bind.annotation.XmlRootElement;
 
 import com.google.gson.Gson;
 
+/**
+ * Request DTO for the {@link OrderService} API.
+ *
+ * <h2>JSON shape</h2>
+ *
+ * <pre>
+ * {
+ *   "orders": [
+ *     {
+ *       "firstName": "Tester",
+ *       "lastName": "Test",
+ *       "email": "test@test.com",
+ *       "orderNumber": "1234",
+ *       "timeOrderPlaced": "2014-12-23T17:38:03Z",
+ *       "orderItems": [
+ *         { "itemNumber": "SKU-1234", "price": 12.33, "quantity": 5 }
+ *       ]
+ *     }
+ *   ]
+ * }
+ * </pre>
+ *
+ * <h2>Usage</h2>
+ * This class is primarily intended to be instantiated by the JAX-RS runtime when
+ * deserializing incoming JSON. It may also be constructed programmatically in tests
+ * or client code.
+ */
 @XmlRootElement
 public class OrderRequest {
 
    private List<Order> orders;
 
+   /**
+    * Creates an empty request.
+    *
+    * <p>
+    * Required by JAXB/MOXy for deserialization.
+    * </p>
+    */
    public OrderRequest() {
 
    }
 
+   /**
+    * Creates a request containing the given orders.
+    *
+    * @param orders orders to fulfill.
+    */
    public OrderRequest(List<Order> orders) {
       super();
       this.orders = orders;
    }
 
    /**
-    * @return the orders
+    * Returns the list of orders included in this request.
+    *
+    * @return orders (may be {@code null}).
     */
    public List<Order> getOrders() {
       return orders;
    }
 
    /**
-    * @param orders
-    *           the orders to set
+    * Sets the list of orders included in this request.
+    *
+    * @param orders orders to fulfill.
     */
    public void setOrders(List<Order> orders) {
       this.orders = orders;
@@ -55,6 +97,16 @@ public class OrderRequest {
       return builder.toString();
    }
 
+   /**
+    * Convenience/demo main that prints a sample {@link OrderRequest} as JSON.
+    *
+    * <p>
+    * This is useful for quickly generating a request payload for manual testing.
+    * It is not used by the server at runtime.
+    * </p>
+    *
+    * @param args CLI args (unused).
+    */
    public static void main(String[] args) {
       OrderItem orderItem = new OrderItem("1234", new BigDecimal(12.33), 5);
       List<OrderItem> orderItems = new ArrayList<OrderItem>();
